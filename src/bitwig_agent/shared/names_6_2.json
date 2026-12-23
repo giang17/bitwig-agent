@@ -472,6 +472,7 @@
   "audio.content.lanes": {"owner": "audio.content", "name": "CX", "desc": "()Ljava/util/List;"},
   "audio.event.expressions": {"owner": "audio.event", "name": "mWI", "desc": "()LvdA;"},
   "audio.event.file": {"owner": "audio.event", "name": "yOu", "desc": "()Lcom/bitwig/flt/document/core/master/ZhH;"},
+  "audio.event.reversed": {"owner": "audio.event", "name": "JnO", "desc": "()Z"},
   "audio.event.sampleEnd": {"owner": "audio.event", "name": "xxZ", "desc": "()D"},
   "audio.event.sampleStart": {"owner": "audio.event", "name": "jWJ", "desc": "()D"},
   "audio.event.stretchMode": {"owner": "audio.event", "name": "XOk", "desc": "()LZpV;"},
