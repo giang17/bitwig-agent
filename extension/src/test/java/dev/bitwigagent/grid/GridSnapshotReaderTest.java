@@ -2060,6 +2060,17 @@ public final class GridSnapshotReaderTest {
         ModuleWriterFixture lock = new ModuleWriterFixture();
         lock.context.values.put(GridTopologyContext.Field.LOCK_OWNER, new Object());
         assertRpcError("unsafe_state", lock.start(null));
+        ModuleWriterFixture ownerless = new ModuleWriterFixture();
+        ownerless.context.lockHasOwner = false;
+        ownerless.context.values.put(GridTopologyContext.Field.LOCK, null);
+        ownerless.context.values.put(GridTopologyContext.Field.LOCK_OWNER, new Object());
+        ownerless.start(null);
+        assertTrue(ownerless.calls == 1, "a host without lock owners is not gated by the lock");
+        ModuleWriterFixture ownerlessThread = new ModuleWriterFixture();
+        ownerlessThread.context.lockHasOwner = false;
+        ownerlessThread.context.values.put(NativeReadContext.Field.CURRENT_DT, new Object());
+        assertRpcError("unsafe_state", ownerlessThread.start(null));
+        assertTrue(ownerlessThread.calls == 0, "the default transaction still gates a host without lock owners");
         ModuleWriterFixture project = new ModuleWriterFixture();
         project.context.values.put(NativeReadContext.Field.PROJECT, new Object());
         assertRpcError("target_changed", project.start(null));
@@ -3088,6 +3099,7 @@ public final class GridSnapshotReaderTest {
         final IdentityHashMap<Object, Map<Enum<?>, Object>> perObject = new IdentityHashMap<>();
         final Object context = new Object(), project = new Object(), dt = new Object();
         boolean defaultSupported = true;
+        boolean lockHasOwner = true;
 
         ModuleContextFixture() {
             for (GridTopologyContext.Field field : GridTopologyContext.Field.values()) values.put(field, false);
@@ -3123,6 +3135,11 @@ public final class GridSnapshotReaderTest {
         private Object value(Enum<?> field, Object object) {
             Map<Enum<?>, Object> specific = perObject.get(object);
             return specific != null && specific.containsKey(field) ? specific.get(field) : values.get(field);
+        }
+
+        @Override
+        public boolean lockHasOwner() {
+            return lockHasOwner;
         }
 
         @Override
@@ -3289,6 +3306,7 @@ public final class GridSnapshotReaderTest {
         final IdentityHashMap<Object, Map<Enum<?>, Object>> perObject = new IdentityHashMap<>();
         final Object context = new Object(), project = new Object(), dt = new Object();
         boolean defaultSupported = true;
+        boolean lockHasOwner = true;
 
         ContextFixture() {
             for (GridParameterContext.Field field : GridParameterContext.Field.values()) values.put(field, false);
@@ -3338,6 +3356,11 @@ public final class GridSnapshotReaderTest {
             Map<Enum<?>, Object> specific = perObject.get(object);
             Object value = specific != null && specific.containsKey(field) ? specific.get(field) : values.get(field);
             return value instanceof Supplier<?> ? ((Supplier<?>) value).get() : value;
+        }
+
+        @Override
+        public boolean lockHasOwner() {
+            return lockHasOwner;
         }
 
         @Override
