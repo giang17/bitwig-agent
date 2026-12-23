@@ -18,5 +18,9 @@
  "names_6_1_7": {
   "jarSha256": "a3e52ddc94cfe69e08f75a96b2ee43b04a932d804948fa09c013ea7a04a43c44",
   "tableSha256": "fc4ce037b0690d3ca2e447f2af35f7d7fb6502520671eb55f772d8c006de951c"
+ },
+ "names_6_2": {
+  "jarSha256": "71117188b12c71eff22f7d43142c38da556bb036164dba5223e48accc992dfa7",
+  "tableSha256": "825cdae3bad09ebc080157a3f4402bb2a170f7f041c1431df3ce1fdfbad4e69e"
  }
 }
