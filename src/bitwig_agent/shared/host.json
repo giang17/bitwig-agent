@@ -1,5 +1,13 @@
 [
   {
+    "version": "6.2",
+    "apiVersion": 25,
+    "jarSha256": "71117188b12c71eff22f7d43142c38da556bb036164dba5223e48accc992dfa7",
+    "names": "names_6_2",
+    "tier": "untested",
+    "platform": "linux"
+  },
+  {
     "version": "6.1.4",
     "apiVersion": 25,
     "jarSha256": "77a50264156a9f79c925fa85e0456720ce157bfa10e2503d6049e2f733af4ba6",
